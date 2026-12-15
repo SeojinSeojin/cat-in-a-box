@@ -226,7 +226,9 @@ function updateHud(): void {
     poseBtn.disabled = t.poses.length < 2;
   }
   const n = game.box.emptyCount;
-  shell.setHint(game.over ? '' : `${n} spaces left · fill the box to ship it`);
+  shell.setHint(game.over ? '' : selected < 0 ? `Pick a cat · ${n} spaces left` : `${n} spaces left · fill the box to ship it`);
+  rotateBtn.disabled = selected < 0;
+  if (selected < 0) poseBtn.disabled = true;
 }
 
 function rebuildGhost(): void {
@@ -264,6 +266,7 @@ function select(slot: number): void {
   updateHud(); updateGhost();
 }
 function rotateSel(dir = 1): void {
+  if (selected < 0) { audio.invalid(); shell.toast('Pick a cat from a cushion first'); return; }
   if (busy || game.over || !game.rotate(selected, dir)) return;
   audio.swish();
   setTrayCat(selected, game.queue[selected]!, false);
@@ -274,6 +277,7 @@ function rotateSel(dir = 1): void {
 }
 function poseSel(): void {
   if (busy || game.over) return;
+  if (selected < 0) { audio.invalid(); shell.toast('Pick a cat from a cushion first'); return; }
   if (!game.togglePose(selected)) { audio.invalid(); shell.toast('Kittens only have one pose'); return; }
   audio.chirp(1.1);
   setTrayCat(selected, game.queue[selected]!, false);
@@ -286,7 +290,7 @@ async function tryPlace(x: number, y: number): Promise<void> {
   if (busy || game.over) return;
   const slot = selected;
   const piece = game.queue[slot];
-  if (!piece) return;
+  if (!piece) { audio.invalid(); shell.toast('Pick a cat from a cushion first'); return; }
   const events = game.place(slot, x, y);
   if (!events) {
     audio.invalid(); mascotTilt();
@@ -298,6 +302,7 @@ async function tryPlace(x: number, y: number): Promise<void> {
   updateGhost();
   await playEvents(events, piece, slot);
   busy = false;
+  selected = -1; // the drop is done: nothing is selected until the player picks the next cat
   updateHud();
   rebuildGhost();
   updateGhost();
@@ -553,7 +558,7 @@ runLoop((dt, time) => {
   for (const s of sleepers) {
     const b = 1 + Math.sin(time * 1.6 + s.phase) * (tweens.reduced ? 0 : 0.03);
     s.cat.body.scale.y = b;
-    s.cat.head.position.y = 0.58 + (b - 1) * 0.5;
+    s.cat.head.position.y = (s.cat.head.userData.y0 as number) + (b - 1) * 0.5;
   }
   zTimer -= dt;
   if (zTimer <= 0 && sleepers.length && !tweens.reduced) {
@@ -572,8 +577,8 @@ runLoop((dt, time) => {
     const sel = i === selected && !game.over;
     c.group.position.y = 0.24 + (sel && !tweens.reduced ? 0.12 + Math.sin(time * 3) * 0.05 : 0);
   });
-  selRing.visible = !!game.queue[selected] && !game.over;
-  selRing.position.copy(layout.tray[selected]).setY(0.08);
+  selRing.visible = selected >= 0 && !!game.queue[selected] && !game.over;
+  if (selRing.visible) selRing.position.copy(layout.tray[selected]).setY(0.08);
   selRing.scale.setScalar(1 + Math.sin(time * 3) * 0.02);
   if (ghostCat && ghostGroup.visible && !tweens.reduced) ghostCat.group.position.y = 0.28 + Math.sin(time * 5) * 0.04;
   if (mascot) {
