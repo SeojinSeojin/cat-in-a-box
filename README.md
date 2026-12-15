@@ -1,5 +1,14 @@
 # Cat in a Box
 
+<!-- play -->
+**▶ Play in your browser: [https://seojinseojin.github.io/cat-in-a-box/](https://seojinseojin.github.io/cat-in-a-box/)** (desktop or phone)
+
+<p>
+  <img src="docs/screenshots/desktop-03-packing.png" alt="Desktop gameplay" width="620">
+  <img src="docs/screenshots/mobile-04-second-box.png" alt="Phone gameplay" width="200">
+</p>
+
+
 A cozy packing puzzle: fit sleepy cats — living polyominoes — into a cardboard box. A completely full box is taped shut and shipped, and a bigger box slides in. The round ends when none of the three waiting cats fits anywhere.
 
 **Rule in one sentence:** pick a cat, rotate it or change its pose, and drop it in the box. Fill every square to ship the box.
@@ -30,7 +39,7 @@ BALANCE=1 npx vitest run tests/balance.test.ts   # random vs heuristic bot repor
 Add `?seed=1234` to the URL for a fixed seed.
 
 ## Deploy
-`npm run build` writes a relative-path static site to `dist/` that works on any static host (GitHub Pages, itch.io, Netlify). The included `.github/workflows/deploy.yml` deploys to GitHub Pages and runs **only when triggered by hand**. First enable Pages (Settings → Pages → Source: GitHub Actions), then run the workflow from the Actions tab. It has not been deployed.
+`npm run build` writes a relative-path static site to `dist/` that works on any static host (GitHub Pages, itch.io, Netlify). The included `.github/workflows/deploy.yml` deploys to GitHub Pages and runs **only when triggered by hand**. First enable Pages (Settings → Pages → Source: GitHub Actions), then run the workflow from the Actions tab. Live at https://seojinseojin.github.io/cat-in-a-box/.
 
 ## Credits
 - Cute Kitten 3D model: Grab3D, CC0 (see `ASSET_CREDITS.md`).
