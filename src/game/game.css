@@ -1,0 +1,12 @@
+:root { --bg: #f2e4cf; --accent: #d9825b; --ink: #4b3628; --card: #fffaf1; }
+.controls { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(56px, calc(env(safe-area-inset-bottom) + 50px)); display: flex; gap: 10px; pointer-events: none; }
+.controls .btn { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 9px 18px; min-height: 46px; background: var(--card); box-shadow: 0 4px 14px rgba(80,55,30,0.18); }
+.controls .btn svg { width: 20px; height: 20px; }
+.controls .btn:disabled { opacity: 0.45; }
+.hint { font-size: 14px; }
+.pops { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pop { position: absolute; transform: translate(-50%, -50%); font-weight: 600; font-size: 22px; color: #fff; text-shadow: 0 2px 0 #b8693f, 0 0 8px rgba(120,60,30,0.4); animation: rise 0.9s ease-out forwards; }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, -20%) scale(0.7); } 20% { opacity: 1; transform: translate(-50%, -60%) scale(1.1); } to { opacity: 0; transform: translate(-50%, -160%) scale(1); } }
+.card .seed { font-size: 12px; opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) { .pop { animation-duration: 0.3s; } }
+@media (max-width: 620px) { .controls { bottom: max(62px, calc(env(safe-area-inset-bottom) + 56px)); } .controls .btn { font-size: 16px; padding: 8px 16px; } .hint { font-size: 13px; white-space: nowrap; } }
